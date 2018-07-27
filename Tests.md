@@ -9,6 +9,9 @@ Navigate to morphosource-vagrant and run the following commands:
 * rails hydra:test_server
 
 ### 2. From a new tab:
+Navigate to morphosource-vagrant and run the following commands:
+* vagrant ssh
+* cd /vagrant/MorphoSource_SF/
 
 To run all tests in spec:
 * rspec spec
