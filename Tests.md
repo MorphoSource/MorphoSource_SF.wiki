@@ -33,5 +33,5 @@ not a file: "/opt/firefox/firefox"
 Navigate to morphosource-vagrant and run the following commands:
 * vagrant ssh
 * cd /vagrant/downloads
-* tar xjf your-firefox-tar.bz2 Ex: tar xjf firefox-61.0.1.tar.bz2
+* tar xjf firefox-61.0.1.tar.bz2 (your filename may be different)
 * sudo mv firefox /opt/firefox
