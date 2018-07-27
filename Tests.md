@@ -4,28 +4,25 @@ MorphoSource's tests are written in RSpec and are located in the spec directory.
 ## To Run the Tests:
 ### 1. From the command line:
 Navigate to morphosource-vagrant and run the following commands:
-
-`    vagrant ssh`
- 
-`    cd /vagrant/MorphoSource_SF/`
-
-`    rails hydra:test_server`
-
+```
+    vagrant ssh
+    cd /vagrant/MorphoSource_SF/
+    rails hydra:test_server
+```
 ### 2. From a new tab:
 Navigate to morphosource-vagrant and run the following commands:
-
-`    vagrant ssh`
-
-`    cd /vagrant/MorphoSource_SF/`
-
+```
+    vagrant ssh
+    cd /vagrant/MorphoSource_SF/
+```
 To run all tests in spec:
-
-`    rspec spec`
-
+```
+    rspec spec
+```
 To run a single test file:
-
-`    rspec spec/filename`
-
+```
+    rspec spec/filename
+```
 ## Troubleshooting
 ### Common Error Messages:
 Faraday::ConnectionFailed:
@@ -41,11 +38,9 @@ not a file: "/opt/firefox/firefox"
 
 ### 2. From the command line: 
 Navigate to morphosource-vagrant and run the following commands:
-
-`    vagrant ssh`
-
-`    cd /vagrant/downloads`
-
-`    tar xjf firefox-61.0.1.tar.bz2 (your filename may be different)`
-
-`    sudo mv firefox /opt/firefox`
+```
+    vagrant ssh
+    cd /vagrant/downloads
+    tar xjf firefox-61.0.1.tar.bz2 (your filename may be different)
+    sudo mv firefox /opt/firefox
+```
