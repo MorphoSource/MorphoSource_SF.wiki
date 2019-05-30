@@ -31,7 +31,7 @@ and the fork of PulUvRails is here: https://github.com/MorphoSource/pul_uv_rails
           * it will also delete all the files in the public/universalviewer/dist directory.
      * copy the dist directory from the universalviewer repository to public/universalviewer/dist
           * (it may be invisible in your editor because it is included in the .gitignore)
-     * create a new public/universalviewer/config.json file containing the following:
+     * create a new public/universalviewer/dist/config.json file containing the following:
           ``` 
           {	
              "modules": {	
@@ -46,7 +46,7 @@ and the fork of PulUvRails is here: https://github.com/MorphoSource/pul_uv_rails
      * Hyrax should contain this line in the Gemfile: 
           ```
            gem 'pul_uv_rails', :git => 'https://github.com/MorphoSource/pul_uv_rails.git', :branch => 'aleph'
-     * run `bundle install`
+     * run `bundle install` or if pul_uv_rails has already been installed `bundle update pul_uv_rails`
      * restart the server if running
      * in your browser, empty cache if changes are not showing
 
