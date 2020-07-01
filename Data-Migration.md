@@ -26,12 +26,14 @@ Ms1to2::Normalizer.new('/vagrant/downloads/ms1_data/', '/vagrant/downloads/ms2_d
 
 # Importation
 
-This step is straightforward, but will take the most time. Users must be imported as a separate step prior to everything else. All records are created through queued background jobs, and where available the progress of these background jobs can be checked through the built-in queue monitoring system (at `<url>/queues`). It is a good idea to check the queues for any job errors, since this software is still WIP and unexpected job errors can occur. Since media importation requires the creation of preview derivatives, this step can take a LONG time, in some cases multiple days. The importers should be pointed toward the location of the MS2-format CSVs created by the normalizer step. Ingested taxonomy, organization, and device records are not owned by MS1 depositor users but are instead owned by a specific admin user selected when `Ms1to2::Importer` is called. So for example, the `admin_user` below could be replaced with `User.find(1)` or `User.find_by(email: 'admin@email.com')`.
+This step is straightforward, but will take the most time. Users must be imported as a separate step prior to everything else. All records are created through queued background jobs, and where available the progress of these background jobs can be checked through the built-in queue monitoring system (at `<url>/queues`). It is a good idea to check the queues for any job errors, since this software is still WIP and unexpected job errors can occur. Since media importation requires the creation of preview derivatives, this step can take a LONG time, in some cases multiple days. 
 
 ```
 Ms1to2::UserImporter.new('/vagrant/downloads/ms2_data/').call
 
 Ms1to2::Importer.new('/vagrant/downloads/ms2_data/', admin_user).call
 ```
+
+The importers should be pointed toward the location of the MS2-format CSVs created by the normalizer step. Ingested taxonomy, organization, and device records are not owned by MS1 depositor users but are instead owned by a specific admin user selected when `Ms1to2::Importer` is called. So for example, the `admin_user` below could be replaced with `User.find(1)` or `User.find_by(email: 'admin@email.com')`.
 
 There are two additional parameters that can be set on `Ms1to2::Importer` that are of importance. Under the default settings, the importer only creates records - if it checks an incoming data row and finds a work already exists with that ID and work type, it will skip that data row and move on to the next. Setting `update=true` will have the importer update any pre-existing works. Metadata AND binary files will be updated during this process. It also also possible to set `update_only_if_no_file=true`, which overrides the previous parameter and will set the importer to update mode for any media works without an associated FileSet with a binary file. 
