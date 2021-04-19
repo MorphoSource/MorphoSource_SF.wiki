@@ -24,7 +24,8 @@ The MorphoSource production server runs two Postgres databases: ‘fcrepo’ to 
 
 # NAS Backup
 
-The main MorphoSource production data store NAS is snapshotted with two weeks of history. 
+The main MorphoSource production data store NAS is snapshotted with two weeks of history. The NAS also has a complete secondary backup. 
+
 
 It contains:
 * Backups for PostgreSQL DBs (fcrepo and morphosource) and Solr
@@ -34,4 +35,4 @@ It contains:
 
 # Backup and Restore Example
 
-This [GitHub gist](https://gist.github.com/JuliaWinchester/74a38744508b8858e77be3574d6d13cc) has a Vagrant environment tutorial for backing up Fedora, Solr, and Postgres, destroying the Vagrant, and then restoring it to its initial condition. 
+This [GitHub gist](https://gist.github.com/JuliaWinchester/74a38744508b8858e77be3574d6d13cc) has a Vagrant environment tutorial for backing up Fedora, Solr, and Postgres, destroying the Vagrant, and then restoring it. 
